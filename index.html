@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242424">
+  <meta name="description" content="LIBERO สื่อฟุตบอลที่ชวนอ่านเกมผ่านแท็กติก ข้อมูล วัฒนธรรม และดีไซน์">
+  <title>LIBERO — Read the Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%237e2028'/%3E%3Cpath d='M21 14h9v27h16v9H21z' fill='%23f1f2e9'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:light;--ink:#242424;--paper:#f1f2e9;--wine:#7e2028;--line:#d5d5cd;--light:#fafaf3;--dim:#56564e;--pad:clamp(18px,4vw,66px);font-family:"Google Sans","Noto Sans Thai",sans-serif;font-synthesis:none;color:var(--ink);background:var(--paper)}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    h1,h2,h3,p{margin:0}
+    img{display:block;width:100%;object-fit:cover}
+    [hidden]{display:none!important}
+    :focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+    .wrap{width:min(100%,1580px);margin-inline:auto;padding-inline:var(--pad)}
+    .skip{position:fixed;top:8px;left:8px;z-index:5;padding:12px;background:var(--light);transform:translateY(-160%)}
+    .skip:focus{transform:none}
+    .masthead{border-bottom:1px solid var(--line)}
+    .masthead .wrap{min-height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+    .logo{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.095em;line-height:1;width:max-content}
+    .logo span{color:var(--wine);margin-left:.08em}
+    nav{display:flex;align-items:center;gap:clamp(20px,3.2vw,52px)}
+    nav a{font-weight:600;font-size:.875rem;padding-block:10px}
+    nav a:hover,.footer a:hover{color:var(--wine)}
+    .mast-label{justify-self:end;color:var(--dim);font-size:.8125rem;text-transform:uppercase;letter-spacing:.13em;font-weight:600}
+    .cover{padding-top:clamp(14px,2vw,30px)}
+    .hero{position:relative;isolation:isolate;min-height:clamp(480px,47vw,700px);display:flex;align-items:flex-end;overflow:hidden;background:#2b2423;color:var(--light)}
+    .hero-img,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+    .hero-img{object-position:center 57%}
+    .hero::after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(18,15,15,.88),rgba(18,15,15,.4) 52%,transparent 83%),linear-gradient(0deg,rgba(18,15,15,.64),transparent 65%)}
+    .hero-copy{width:100%;padding:clamp(28px,5.25vw,86px)}
+    .hero-kicker,.eyebrow{font-size:.875rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+    .hero-kicker{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+    .hero-kicker::before{content:"";width:27px;height:2px;background:#e5a2a4}
+    .hero h1{font-size:clamp(68px,10vw,156px);letter-spacing:-.09em;line-height:.79;font-weight:700}
+    .hero h1 span{display:block}
+    .hero-caption{margin-top:30px;font-size:1.0625rem}
+    .cta{margin-top:25px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;color:var(--light);background:var(--wine);font-size:.875rem;font-weight:700;border:1px solid #a45559}
+    .cta:hover{background:#952d35}
+    .hero .cta:focus-visible,.footer a:focus-visible{outline-color:var(--light)}
+    .stories{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(64px,8vw,112px);scroll-margin-top:20px}
+    .section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:27px}
+    .eyebrow{color:var(--wine)}
+    .section-top h2{font-size:clamp(42px,6vw,88px);font-weight:700;line-height:1.06;letter-spacing:-.075em;margin-top:4px}
+    .filters{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0}
+    .filters a{min-height:42px;display:inline-flex;align-items:center;padding:7px 13px;font-size:.875rem;font-weight:600;border:1px solid transparent}
+    .filters a[aria-current]{background:var(--wine);color:var(--light)}
+    .filters a:hover:not([aria-current]){border-color:var(--line);color:var(--wine)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+    .card{border-bottom:1px solid var(--line);padding-bottom:23px}
+    .card>a{display:block;height:100%}
+    .card-photo{overflow:hidden;aspect-ratio:1.6;background:var(--ink)}
+    .card-photo img{height:100%;transition:transform .35s ease}
+    .card a:hover img{transform:scale(1.035)}
+    .card a:hover h3{color:var(--wine)}
+    .meta{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:.8125rem;font-weight:600;color:var(--dim)}
+    .meta strong{color:var(--wine);font-weight:700;letter-spacing:.1em}
+    .meta span::before{content:"·";margin-right:10px}
+    .card h3{font-size:clamp(1.2rem,1.68vw,1.65rem);margin-top:9px;font-weight:700;line-height:1.4}
+    .card p{font-size:1rem;color:var(--dim);margin-top:8px;line-height:1.65}
+    .footer{background:var(--ink);color:var(--paper)}
+    .footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap;padding-block:34px}
+    .footer .logo span{color:#e5a2a4}
+    .footer p{font-size:.875rem;color:#d3d3c9}
+    .footer a:hover{color:#e5a2a4}
+    .reader{padding-block:30px 94px}
+    .back{display:inline-flex;align-items:center;min-height:44px;color:var(--wine);font-weight:700;font-size:.875rem}
+    .reader-heading{max-width:900px;margin:36px auto 28px}
+    .reader h1{font-size:clamp(2rem,5.3vw,5rem);line-height:1.23;margin:12px 0;letter-spacing:-.025em}
+    .reader-heading p{font-size:clamp(1.05rem,2vw,1.4rem);color:var(--dim);line-height:1.65}
+    .reader-image{aspect-ratio:2.3;max-height:560px;background:var(--ink)}
+    .reader-text{max-width:69ch;margin:32px auto 0;font-size:1.125rem;line-height:1.85}
+    .reader-text p+p{margin-top:1.35em}
+    @media(max-width:930px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mast-label{display:none}.masthead .wrap{grid-template-columns:1fr auto}}
+    @media(max-width:570px){.masthead .wrap{min-height:63px;gap:12px}nav{gap:15px}.hero{min-height:495px}.hero-img{object-position:65% 50%}.hero::after{background:linear-gradient(0deg,#161313 2%,rgba(22,19,19,.65) 39%,rgba(22,19,19,.12) 95%)}.hero h1{font-size:clamp(56px,13vw,82px)}.hero-kicker{margin-bottom:19px}.hero-caption{margin-top:21px}.grid{grid-template-columns:1fr;gap:24px}.section-top{gap:14px}.filters a{padding-inline:9px}.reader-image{aspect-ratio:1.5}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+  <header class="masthead" id="top">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="LIBERO หน้าแรก">LIBERO<span aria-hidden="true">.</span></a>
+      <nav aria-label="เมนูหลัก"><a href="./">หน้าแรก</a><a href="./#articles">บทความ</a></nav>
+      <p class="mast-label">Football Journal</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home">
+      <section class="wrap cover" aria-label="เรื่องเด่น">
+        <div class="hero">
+          <img class="hero-img" src="images/hero.jpg" fetchpriority="high" alt="">
+          <div class="hero-copy">
+            <p class="hero-kicker">LIBERO Football Journal</p>
+            <h1 lang="en"><span>Read</span>the game.</h1>
+            <p class="hero-caption">อ่านเกมให้มากกว่าผลการแข่งขัน</p>
+            <a class="cta" href="?story=space-between-lines">อ่านเรื่องเด่น</a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap stories" id="articles" aria-labelledby="section-title">
+        <div class="section-top">
+          <div><p class="eyebrow" lang="en">The Journal</p><h2 id="section-title" lang="en">Latest stories.</h2></div>
+          <nav class="filters" aria-label="หมวดบทความ">
+            <a href="./#articles" data-category="all" aria-current="true">ทั้งหมด</a>
+            <a href="?category=tactics#articles" data-category="tactics" lang="en">Tactics</a>
+            <a href="?category=culture#articles" data-category="culture" lang="en">Culture</a>
+            <a href="?category=design#articles" data-category="design" lang="en">Design</a>
+            <a href="?category=data#articles" data-category="data" lang="en">Data</a>
+          </nav>
+        </div>
+        <div class="grid">
+          <article class="card" id="space-between-lines" data-kind="tactics">
+            <a href="?story=space-between-lines">
+              <div class="card-photo"><img src="images/tactics.jpg" width="768" height="512" loading="lazy" alt="สนามฟุตบอลยามค่ำจากมุมสูง"></div>
+              <div class="meta"><strong lang="en">TACTICS</strong><span>2 นาที</span></div>
+              <h3>พื้นที่ระหว่างไลน์เปลี่ยนเกมได้อย่างไร</h3>
+              <p>ทำไมการยืนในจุดที่คู่แข่งลังเลว่าจะตามหรืออยู่กับที่ ถึงเปิดทางให้เพื่อนเล่นต่อได้</p>
+            </a>
+          </article>
+          <article class="card" id="the-terrace" data-kind="culture">
+            <a href="?story=the-terrace">
+              <div class="card-photo"><img src="images/culture.jpg" width="768" height="512" loading="lazy" alt="แฟนบอลบนอัฒจันทร์โบกธงสีแดง"></div>
+              <div class="meta"><strong lang="en">CULTURE</strong><span>2 นาที</span></div>
+              <h3>เมื่ออัฒจันทร์กลายเป็นบ้านของแฟนบอล</h3>
+              <p>เพลงเชียร์ ธงผืนเดิม และคนแปลกหน้าที่กลับมาเจอกันทุกสัปดาห์</p>
+            </a>
+          </article>
+          <article class="card" id="football-shirt" data-kind="design">
+            <a href="?story=football-shirt">
+              <div class="card-photo"><img src="images/design.jpg" width="768" height="512" loading="lazy" alt="เสื้อฟุตบอลแดงเข้มคอปกสีขาวในห้องแต่งตัว"></div>
+              <div class="meta"><strong lang="en">DESIGN</strong><span>2 นาที</span></div>
+              <h3>อะไรทำให้เสื้อบอลตัวหนึ่งอยู่ข้ามยุค</h3>
+              <p>อ่านภาษาการออกแบบของเสื้อฟุตบอล ตั้งแต่คอปก ผิวผ้า ไปจนถึงสีที่คนจดจำ</p>
+            </a>
+          </article>
+          <article class="card" id="reading-xg" data-kind="data">
+            <a href="?story=reading-xg">
+              <div class="card-photo"><img src="images/data.jpg" width="768" height="512" loading="lazy" alt="ลูกฟุตบอลบนพื้นหญ้าเปียกใกล้เส้นสนาม"></div>
+              <div class="meta"><strong lang="en">DATA</strong><span>2 นาที</span></div>
+              <h3>อ่านค่า xG ให้เห็นที่มาของโอกาสยิง</h3>
+              <p>ลองมองจังหวะก่อนยิงเพื่อเข้าใจว่าทีมสร้างโอกาสแบบไหนตลอดเกม</p>
+            </a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <article id="reader" class="reader wrap" hidden>
+      <a class="back" id="back" href="./#articles">กลับไปที่บทความ</a>
+      <div class="reader-heading">
+        <p id="reader-kind" class="eyebrow" lang="en"></p>
+        <h1 id="reader-title"></h1>
+        <p id="reader-intro"></p>
+      </div>
+      <img id="reader-image" class="reader-image" alt="">
+      <div id="reader-text" class="reader-text"></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="LIBERO หน้าแรก">LIBERO<span aria-hidden="true">.</span></a>
+      <p>© LIBERO Football Journal</p>
+    </div>
+  </footer>
+  <script>
+    const stories = {
+      "space-between-lines": [
+        "เวลาทีมรับขยับเป็นบล็อก ช่องว่างระหว่างแผงกองกลางกับกองหลังมักเปลี่ยนขนาดตลอดเวลา ลองดูผู้เล่นที่เดินออกจากเงาของกองกลางมารับบอลตรงช่องนี้ เขามีโอกาสหันหน้าเข้าประตูและเห็นทางเลือกก่อนที่แนวรับจะเข้าถึงตัว",
+        "ทันทีที่บอลมาถึง กองหลังต้องตัดสินใจว่าจะก้าวออกมาปิดหรืออยู่รักษาตำแหน่ง ถ้าเขาก้าวออกมา เพื่อนร่วมทีมของคนรับบอลอาจวิ่งเข้าไปใช้พื้นที่ด้านหลัง ถ้าแนวรับถอย คนรับบอลก็มีเวลาพาบอลหรือเลือกจ่ายต่อ",
+        "เกมถัดไปลองหยุดภาพก่อนจ่ายบอลหนึ่งจังหวะ แล้วดูว่าผู้เล่นคนไหนดึงแนวรับออกจากตำแหน่ง บางครั้งช่องที่เห็นเกิดจากการวิ่งของคนที่ไม่ได้สัมผัสบอลเลย"
+      ],
+      "the-terrace": [
+        "การเข้าสนามซ้ำ ๆ ทำให้เราจำอะไรได้มากกว่าผลการแข่งขัน ร้านที่แวะก่อนเกม ทางเดินขึ้นอัฒจันทร์ และเสียงคนแถวเดิมที่เริ่มร้องเพลงก่อนใคร กลายเป็นส่วนหนึ่งของวันแข่งขัน",
+        "เพลงเชียร์ทำให้คนที่เพิ่งมาครั้งแรกเข้าร่วมได้โดยไม่ต้องรู้จักกัน เมื่อท่อนเดิมถูกส่งต่อจากแถวหนึ่งไปอีกแถว อัฒจันทร์ทั้งฝั่งก็เคลื่อนไหวไปพร้อมกันได้โดยไม่ต้องนัดหมาย",
+        "ลองสังเกตช่วงที่เกมหยุดหรือหลังเสียงนกหวีดจบ คุณจะเห็นว่าคนบนอัฒจันทร์มาที่นี่เพื่อเจอใครบ้าง และเหตุผลที่พวกเขาจะกลับมาอีกในสัปดาห์หน้า"
+      ],
+      "football-shirt": [
+        "ถ้าเห็นเสื้อทีมจากอีกฝั่งของสนาม สิ่งที่อ่านออกก่อนมักเป็นโครงสี แถบที่พาดตัว หรือทรงปก รายละเอียดพวกนี้ยังทำหน้าที่ได้แม้ชื่อผู้เล่นและตราบนอกเสื้อจะเล็กจนมองไม่เห็น",
+        "พอเข้าใกล้ เนื้อผ้า งานทอ และขอบแขนช่วยเล่าว่าเสื้อถูกออกแบบมาในยุคแบบไหน ดีไซเนอร์สามารถหยิบทรงปกหรือสัดส่วนของสีเก่ากลับมาใช้ แล้วเลือกวัสดุที่เหมาะกับการสวมใส่ปัจจุบัน",
+        "ลองเปิดรูปเสื้อเหย้าของทีมเดียวกันจากหลายฤดูกาลแล้วมองข้ามสปอนเซอร์ไปก่อน องค์ประกอบที่ยังทำให้คุณจำทีมได้คือส่วนที่น่าศึกษาที่สุด"
+      ],
+      "reading-xg": [
+        "Expected Goals หรือ xG ประเมินโอกาสที่การยิงหนึ่งครั้งจะกลายเป็นประตู โดยอาศัยข้อมูลจากจังหวะยิงที่คล้ายกัน ปัจจัยที่แบบจำลองใช้มักรวมระยะ มุม และส่วนของร่างกายที่ใช้ยิง ผู้ให้บริการข้อมูลแต่ละรายจึงอาจประเมินจังหวะเดียวกันได้ต่างกัน",
+        "เมื่อนำค่าของแต่ละลูกยิงมารวมกัน เราใช้เปรียบเทียบปริมาณและคุณภาพของโอกาสได้ ลองเทียบทีมที่ยิงไกลหลายครั้งกับทีมที่ยิงเพียงไม่กี่ครั้งจากระยะใกล้ จำนวนครั้งที่ยิงบอกภาพส่วนหนึ่ง ส่วนคุณภาพเฉลี่ยต่อครั้งช่วยบอกอีกส่วน",
+        "หลังเห็นตัวเลข ลองย้อนดูจังหวะก่อนยิงว่าบอลมาจากไหน ทีมสร้างพื้นที่ให้ยิงด้วยการตัดบอลคืน การครอส หรือการจ่ายทะลุไลน์ วิธีนี้ช่วยเชื่อมข้อมูลกับสิ่งที่นักเตะทำในสนาม"
+      ]
+    };
+    const params = new URLSearchParams(location.search);
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const storyKey = params.get("story");
+    const selected = cards.find(card => card.id === storyKey);
+    if (selected) {
+      const title = selected.querySelector("h3").textContent;
+      const cover = selected.querySelector("img");
+      document.querySelector("#home").hidden = true;
+      document.querySelector("#reader").hidden = false;
+      document.querySelector("#reader-title").textContent = title;
+      document.querySelector("#reader-kind").textContent = selected.querySelector(".meta strong").textContent;
+      document.querySelector("#reader-intro").textContent = selected.querySelector("p").textContent;
+      const readerImage = document.querySelector("#reader-image");
+      readerImage.src = cover.getAttribute("src");
+      readerImage.alt = cover.alt;
+      for (const body of stories[storyKey]) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = body;
+        document.querySelector("#reader-text").append(paragraph);
+      }
+      const previousCategory = params.get("from");
+      if (previousCategory === selected.dataset.kind) {
+        document.querySelector("#back").href = "?category=" + previousCategory + "#articles";
+      }
+      document.title = title + " — LIBERO";
+    } else {
+      const requested = params.get("category");
+      const category = cards.some(card => card.dataset.kind === requested) ? requested : "all";
+      document.querySelectorAll(".filters a").forEach(link => {
+        if (link.dataset.category === category) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      if (category !== "all") {
+        for (const card of cards) {
+          card.hidden = card.dataset.kind !== category;
+          if (!card.hidden) card.querySelector("a").href += "&from=" + category;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
